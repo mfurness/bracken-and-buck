@@ -356,7 +356,7 @@ export function drawMap(cv){const w=G.world,N0=CN;if(!mapBase){mapBase=document.
   for(let j=0;j<N0;j++)for(let i=0;i<N0;i++){const k=j*N0+i,x=(i+.5)*SIZE/N0-HALF,z=(j+.5)*SIZE/N0-HALF,h=w.height(x,z);const sh=clamp(1+(w.height(x+5,z+5)-h)*.09,.72,1.25);const ct=Math.floor(h/10)!==Math.floor(w.height(x+3,z)/10)||Math.floor(h/10)!==Math.floor(w.height(x,z+3)/10);const o=col[w.cov[k]];for(let a=0;a<3;a++)im.data[k*4+a]=o[a]*sh*(ct?.84:1);im.data[k*4+3]=255}c.putImageData(im,0,0)}
  const S0=cv.width,c=cv.getContext('2d'),f=S0/SIZE,X=x=>(x+HALF)*f,Z=z=>(z+HALF)*f;c.imageSmoothingEnabled=true;c.drawImage(mapBase,0,0,S0,S0);
  c.beginPath();G.g.poly.forEach((p,i)=>i?c.lineTo(X(p[0]),Z(p[1])):c.moveTo(X(p[0]),Z(p[1])));c.closePath();c.fillStyle='rgba(22,160,168,.16)';c.fill();c.strokeStyle='#0b8f98';c.lineWidth=S0/170;c.stroke();
- const lab=(t,x,z,b)=>{c.font=`${b?'700':'500'} ${S0/42}px "Alegreya Sans",sans-serif`;c.lineWidth=S0/170;c.strokeStyle='rgba(250,247,236,.9)';c.strokeText(t,X(x),Z(z));c.fillStyle='#22251c';c.fillText(t,X(x),Z(z))};
+ const lab=(t,x,z,b)=>{c.font=`${b?'700':'500'} ${S0/(innerWidth<700?27:42)}px "Alegreya Sans",sans-serif`;c.lineWidth=S0/130;c.strokeStyle='rgba(250,247,236,.95)';c.strokeText(t,X(x),Z(z));c.fillStyle='#22251c';c.fillText(t,X(x),Z(z))};
  for(const h of G.g.houses){c.fillStyle='#8a2f20';c.fillRect(X(h[0])-S0/110,Z(h[1])-S0/110,S0/55,S0/55)}
  for(const s of w.seats){c.fillStyle='#22251c';c.beginPath();c.moveTo(X(s.x),Z(s.z)-S0/60);c.lineTo(X(s.x)+S0/75,Z(s.z)+S0/100);c.lineTo(X(s.x)-S0/75,Z(s.z)+S0/100);c.fill();lab(s.hide?'Hide':s.name?'Ladder seat':'High seat',s.x+14,s.z+6)}
  if(G.g.trail){const t=G.g.trail[Math.floor(G.g.trail.length/2)];lab('Walking trail',t[0]+12,t[1]-10)}if(G.g.label)lab(...G.g.label,1);

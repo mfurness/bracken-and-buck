@@ -88,7 +88,9 @@ export class Deer{
   (b.Neck3||b.Head).scale.setScalar(.001);this.obj.updateMatrixWorld(true)}
  headPos(o){return this.head.getWorldPosition(o)}
  move(dt,sp,turn=2.2){const d=wrap(this.ty-this.yaw);this.yaw=wrap(this.yaw+Math.max(-turn*dt,Math.min(turn*dt,d)));this.v+=(sp-this.v)*Math.min(1,dt*3);const nx=this.x+Math.sin(this.yaw)*this.v*dt,nz=this.z+Math.cos(this.yaw)*this.v*dt;
-  if(this.v>.05){const t=this.w.near(nx,nz,t=>Math.hypot(t.x-nx,t.z-nz)<t.rad+.3);if(t){const s=Math.sign(wrap(Math.atan2(t.x-this.x,t.z-this.z)-this.yaw))||1;this.yaw-=s*dt*4;this.x+=Math.sin(this.yaw-s*.8)*this.v*dt;this.z+=Math.cos(this.yaw-s*.8)*this.v*dt}else{this.x=nx;this.z=nz}this.dist+=this.v*dt}
+  if(this.v>.05){const t=this.w.near(nx,nz,t=>Math.hypot(t.x-nx,t.z-nz)<t.rad+.3);if(t){const s=Math.sign(wrap(Math.atan2(t.x-this.x,t.z-this.z)-this.yaw))||1;this.yaw-=s*dt*4;this.x+=Math.sin(this.yaw-s*.8)*this.v*dt;this.z+=Math.cos(this.yaw-s*.8)*this.v*dt}else if(this.w.cover(nx,nz)===C.WATER&&this.w.cover(this.x,this.z)!==C.WATER){ // along the shore, never out on the water
+    for(const a of[.5,-.5,1,-1,1.5,-1.5,2.1,-2.1,3.1]){const y=this.yaw+a,x=this.x+Math.sin(y)*this.v*dt,z=this.z+Math.cos(y)*this.v*dt;if(this.w.cover(x,z)!==C.WATER){this.yaw=wrap(y);this.x=x;this.z=z;break}}}
+   else{this.x=nx;this.z=nz}this.dist+=this.v*dt}
   const L=HALF-20;if(Math.abs(this.x)>L||Math.abs(this.z)>L){this.x=Math.max(-L,Math.min(L,this.x));this.z=Math.max(-L,Math.min(L,this.z));this.ty=Math.atan2(-this.x,-this.z)}
   if(this.w.cover(this.x+Math.sin(this.yaw)*6,this.z+Math.cos(this.yaw)*6)===C.WATER)this.ty+=dt*4}
  place(dt){const y=this.w.height(this.x,this.z),e=.5*this.h,fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);const p=Math.atan2(this.w.height(this.x-fx*e,this.z-fz*e)-this.w.height(this.x+fx*e,this.z+fz*e),2*e);this.obj.position.set(this.x,y,this.z);this.obj.rotation.set(p*.8,this.yaw,0,'YXZ');this.blob.position.set(this.x,y+.04,this.z);this.blob.rotation.y=this.yaw;if(this.cut);else if(this.obj.visible)this.mix.update(dt);else if(Math.random()<.1)this.mix.update(dt*10)}

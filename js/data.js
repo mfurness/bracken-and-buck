@@ -60,7 +60,7 @@ export const GROUNDS=[
  terr:{amp:120,sc:620,seed:21,tilt:.05,ridge:1},style:'moor',comp:[1,2,5,5,1,3,5,2],rot:-.3,cs:210,plan:{male:2,antlerless:4}},
 {id:'donegal',name:'Donegal hill',county:'Donegal',lat:54.95,lon:-8.02,
  blurb:'Red deer on open hill. Little cover, long views, wind that never settles.',note:'Invented lease in a real red deer area.',
- species:[['red',4]],poly:[[-640,-560],[180,-620],[620,-420],[640,240],[380,600],[-260,620],[-620,280]],road:null,
+ species:[['red',6]],poly:[[-640,-560],[180,-620],[620,-420],[640,240],[380,600],[-260,620],[-620,280]],road:null,
  trail:[[-700,120],[-430,60],[-180,110],[60,60],[300,130],[700,90]],houses:[],start:[-520,150],seats:[],
  terr:{amp:55,sc:520,seed:33,valley:150},style:'hill',comp:[5,5,5,5,5,8,5,5],rot:.1,cs:260,lake:true,plan:{male:1,antlerless:3}},
 {id:'kerry',name:'Kerry oakwood',county:'Kerry',lat:51.97,lon:-9.60,
